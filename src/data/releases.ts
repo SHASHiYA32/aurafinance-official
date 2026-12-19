@@ -8,7 +8,7 @@
  *  - The 0.9.0 and 0.8.0 entries are SAMPLE data so you can see the version list. Replace or delete them.
  */
 /** The web app that iPhone and iPad users install to their Home Screen. */
-export const WEB_PORTAL_URL = 'https://aurafinance-official.vercel.app/';
+export const WEB_PORTAL_URL = 'https://aurafinance-beta.vercel.app/';
 
 export interface Build {
   /** Button text when `url` is set. */
