@@ -1,5 +1,7 @@
 import { DownloadButton } from '@/components/DownloadButton';
 import { Icon, Logo, type IconName } from '@/components/Icon';
+import { IosGuide } from '@/components/IosGuide';
+import { WEB_PORTAL_URL } from '@/data/releases';
 import { BudgetPhone, HomePhone } from '@/components/PhoneMock';
 import { Reveal } from '@/components/Reveal';
 
@@ -72,6 +74,26 @@ export default function Home() {
               <Reveal key={t} delay={i * 80}><div className="step"><h3>{t}</h3><p>{p}</p></div></Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="block" id="guide" style={{ paddingTop: 0 }}>
+        <div className="wrap guide">
+          <Reveal>
+            <span className="eyebrow">iPhone and iPad</span>
+            <h2 className="h2">Add AuraFinance to your Home Screen</h2>
+            <p className="lead">There is no App Store version yet. Open the web app in Safari and add it to your Home Screen. It then opens full screen like any other app.</p>
+            <div className="cta-row">
+              <a className="btn btn-primary" href={WEB_PORTAL_URL} target="_blank" rel="noopener noreferrer">
+                <Icon name="external" size={18} />
+                Open web portal
+              </a>
+            </div>
+            <p className="hero-note">Works on Android too: open the same address in Chrome and choose Install app.</p>
+          </Reveal>
+          <Reveal delay={100}>
+            <IosGuide />
+          </Reveal>
         </div>
       </section>
 

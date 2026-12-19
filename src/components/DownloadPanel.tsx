@@ -3,10 +3,11 @@
 import { useState, type CSSProperties, type RefObject } from 'react';
 import { AndroidMark, AppleMark, Icon, Logo } from './Icon';
 import { releases, type Build } from '@/data/releases';
+import { IosGuide } from './IosGuide';
 
 const step = (i: number) => ({ '--i': i }) as CSSProperties;
 
-function PlatformCard({ platform, build }: { platform: 'android' | 'ios'; build: Build }) {
+function PlatformCard({ platform, build, onGuide }: { platform: 'android' | 'ios'; build: Build; onGuide?: () => void }) {
   const isAndroid = platform === 'android';
   return (
     <div className="platform">
@@ -19,7 +20,7 @@ function PlatformCard({ platform, build }: { platform: 'android' | 'ios'; build:
       </div>
       {build.url ? (
         <a className="btn btn-primary btn-block" href={build.url} {...(isAndroid ? { download: true } : { target: '_blank', rel: 'noopener noreferrer' })}>
-          <Icon name="download" size={18} />
+          <Icon name={isAndroid ? 'download' : 'external'} size={18} />
           {build.label}
         </a>
       ) : (
@@ -28,6 +29,15 @@ function PlatformCard({ platform, build }: { platform: 'android' | 'ios'; build:
         </button>
       )}
       {build.note ? <p className="platform-note">{build.note}</p> : null}
+      {!isAndroid && build.url ? (
+        <div className="platform-guide">
+          <h5>Add it to your Home Screen</h5>
+          <IosGuide compact />
+          <a href="#guide" className="guide-link" onClick={(e) => { e.preventDefault(); onGuide?.(); }}>
+            See the full guide
+          </a>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -35,6 +45,10 @@ function PlatformCard({ platform, build }: { platform: 'android' | 'ios'; build:
 export function DownloadPanel({ open, onClose, closeRef }: { open: boolean; onClose: () => void; closeRef: RefObject<HTMLButtonElement | null> }) {
   const [selected, setSelected] = useState(0);
   const rel = releases[selected];
+  const goGuide = () => {
+    onClose();
+    setTimeout(() => document.getElementById('guide')?.scrollIntoView({ behavior: 'smooth' }), 500);
+  };
 
   return (
     <aside id="download-panel" className="drawer" aria-label="Download AuraFinance" aria-hidden={!open} inert={!open}>
@@ -87,7 +101,7 @@ export function DownloadPanel({ open, onClose, closeRef }: { open: boolean; onCl
           <h3 className="label">Choose your phone</h3>
           <div className="platforms">
             <PlatformCard platform="android" build={rel.android} />
-            <PlatformCard platform="ios" build={rel.ios} />
+            <PlatformCard platform="ios" build={rel.ios} onGuide={goGuide} />
           </div>
         </section>
 
